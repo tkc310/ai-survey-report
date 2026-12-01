@@ -7,7 +7,7 @@ import { listReportFiles, sortNewest } from '../src/lib/reports.mjs';
 import { readmeLead } from '../src/lib/readme.mjs';
 
 const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
-const dist = path.join(root, 'dist');
+const dist = path.join(root, 'docs');
 const reportsDir = path.join(root, 'reports');
 let failed = false;
 
@@ -23,13 +23,14 @@ function read(file) {
 const reports = sortNewest(listReportFiles(reportsDir));
 const indexPath = path.join(dist, 'index.html');
 if (!fs.existsSync(indexPath)) {
-  fail('dist/index.html がありません');
+  fail('docs/index.html がありません');
 } else {
   const index = read(indexPath);
   if (!index.includes('<html lang="ja">')) fail('一覧の lang が ja ではありません');
   if (!index.includes('name="viewport"')) fail('一覧に viewport がありません');
   if (!index.includes('rel="icon"')) fail('一覧にアイコンがありません');
-  if (!fs.existsSync(path.join(dist, 'favicon.svg'))) fail('favicon.svg が dist にありません');
+  if (!fs.existsSync(path.join(dist, 'favicon.svg'))) fail('favicon.svg が docs にありません');
+  if (!fs.existsSync(path.join(dist, '.nojekyll'))) fail('docs/.nojekyll がありません');
 
   const { lead } = readmeLead(path.join(root, 'README.md'));
   const snippet = lead.slice(0, 40);
@@ -59,7 +60,7 @@ if (!readme.includes('https://tkc310.github.io/ai-survey-report/')) {
   fail('README に https://tkc310.github.io/ai-survey-report/ がありません');
 }
 
-if (fs.existsSync(path.join(dist, 'logs'))) fail('logs が dist に含まれています');
+if (fs.existsSync(path.join(dist, 'logs'))) fail('logs が docs に含まれています');
 
 for (const item of reports) {
   const page = path.join(dist, 'reports', item.year, item.slug, 'index.html');

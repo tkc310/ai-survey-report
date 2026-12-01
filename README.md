@@ -4,9 +4,7 @@
 
 ## 公開サイト
 
-週次レポートと月次サマリーの HTML 版です。main に入った号は自動で載ります。
-
-https://tkc310.github.io/ai-survey-report/
+HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次の実行では、同じ PR で `npm run build:pages` を走らせ、生成された `docs/` をコミットしてください。
 
 ## 前回からの主な変化
 1. **デザインの UI 1位が Fable 5.2（1393）に移った。** フラッグシップは Fable（xHigh）/ Wonder（max）/ Astra（xhigh）。WebDev（ページ日付 11/23）の 1位は Fable（xHigh、1822）のまま。複雑なコーディングのコスパは Neon を xHigh にした。FrontierCode の xhigh の点数は未公開。

@@ -6,6 +6,7 @@ import { rewriteLocalLinks, wrapTables } from './src/plugins/markdown.mjs';
 export default defineConfig({
   site,
   base,
+  outDir: 'docs',
   trailingSlash: 'always',
   markdown: {
     processor: satteri({
