@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { leadFromMarkdown, parseReportFile, titleFromMarkdown } from '../../../lib/reports.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('reports');
+  return entries.map((entry) => {
+    const { year, slug } = parseReportFile(entry.filePath ?? entry.id);
+    return {
+      params: { year, slug },
+      props: { entry },
+    };
+  });
+}
+
+const { entry } = Astro.props;
+const parsed = parseReportFile(entry.filePath ?? entry.id);
+const title = titleFromMarkdown(entry.body, parsed.slug);
+const description = leadFromMarkdown(entry.body);
+const { Content } = await render(entry);
+const home = import.meta.env.BASE_URL;
+---
+
+<Base title={title} description={description}>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-home" href={home}>AI Survey Report</a>
+      <a class="topbar-back" href={home}>一覧へ戻る</a>
+    </div>
+  </header>
+  <main id="main" class="wrap wide">
+    <article class="prose">
+      <Content />
+    </article>
+    <footer class="site-footer">
+      <p><a href={home}>一覧へ戻る</a></p>
+    </footer>
+  </main>
+</Base>
