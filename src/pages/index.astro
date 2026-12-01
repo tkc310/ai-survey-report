@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import { parseReportFile, sortNewest, titleFromMarkdown } from '../lib/reports.mjs';
+import { readmeLead } from '../lib/readme.mjs';
+import { repoUrl } from '../../site.config.mjs';
+
+const readmePath = path.join(process.cwd(), 'README.md');
+const { title, lead } = readmeLead(readmePath);
+const entries = await getCollection('reports');
+
+const items = sortNewest(
+  entries.map((entry) => {
+    const parsed = parseReportFile(entry.filePath ?? entry.id);
+    return {
+      ...parsed,
+      title: titleFromMarkdown(entry.body, parsed.slug),
+    };
+  }),
+);
+
+const weeklies = items.filter((item) => item.kind === 'weekly');
+const monthlies = items.filter((item) => item.kind === 'monthly');
+const others = items.filter((item) => item.kind === 'other');
+const latest = weeklies[0];
+
+function hrefFor(item: { year: string; slug: string }) {
+  return `${import.meta.env.BASE_URL}reports/${item.year}/${item.slug}/`;
+}
+---
+
+<Base title={title} description={lead}>
+  <main id="main" class="wrap">
+    <header class="hero">
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+
+    <section aria-labelledby="latest-heading">
+      <h2 id="latest-heading">最新号</h2>
+      {
+        latest ? (
+          <a class="latest" href={hrefFor(latest)}>
+            <span class="latest-kicker">週次レポート</span>
+            <span class="latest-title">{latest.title}</span>
+          </a>
+        ) : (
+          <p class="empty">週次レポートはまだありません。</p>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="monthly-heading">
+      <h2 id="monthly-heading">月次サマリー</h2>
+      <p class="section-note">新しい順</p>
+      {
+        monthlies.length > 0 ? (
+          <ul class="archive">
+            {monthlies.map((item) => (
+              <li>
+                <a href={hrefFor(item)}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">月次サマリーはまだありません。</p>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="archive-heading">
+      <h2 id="archive-heading">アーカイブ</h2>
+      <p class="section-note">週次レポート、新しい順</p>
+      {
+        weeklies.length > 0 ? (
+          <ul class="archive">
+            {weeklies.map((item) => (
+              <li>
+                <a href={hrefFor(item)}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="empty">週次レポートはまだありません。</p>
+        )
+      }
+    </section>
+
+    {
+      others.length > 0 && (
+        <section aria-labelledby="other-heading">
+          <h2 id="other-heading">アドホック調査</h2>
+          <ul class="archive">
+            {others.map((item) => (
+              <li>
+                <a href={hrefFor(item)}>{item.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <footer class="site-footer">
+      <p>
+        <a href={repoUrl}>リポジトリ</a>
+        。改善ログと実行記録はリポジトリ内だけにあります。
+      </p>
+    </footer>
+  </main>
+</Base>

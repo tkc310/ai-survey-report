@@ -2,6 +2,12 @@
 
 作業別のおすすめ AI モデル、AI 駆動開発のトレンド、1週間の AI ニュース、映像・音声・画像生成のシェア動向をまとめた週次レポート。
 
+## 公開サイト
+
+週次レポートと月次サマリーの HTML 版です。main に入った号は自動で載ります。
+
+https://tkc310.github.io/ai-survey-report/
+
 ## 前回からの主な変化
 1. **デザインの UI 1位が Fable 5.2（1393）に移った。** フラッグシップは Fable（xHigh）/ Wonder（max）/ Astra（xhigh）。WebDev（ページ日付 11/23）の 1位は Fable（xHigh、1822）のまま。複雑なコーディングのコスパは Neon を xHigh にした。FrontierCode の xhigh の点数は未公開。
 2. **pstack の節を外し、AI 駆動開発のトレンドを入れた。** 今週は Claude Ship（11/23、PR のレビューと承認方針）。映像・音声・画像の節は初掲載で、品質の投票と、10月の推定トラフィックは並びが違う。
