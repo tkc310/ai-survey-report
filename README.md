@@ -1,16 +1,15 @@
 # AI Survey Report
 
-作業別のおすすめ AI モデル、AI 駆動開発のトレンド、1週間の AI ニュース、映像・音声・画像生成のシェア動向をまとめた週次レポート。
+作業別のおすすめ AI モデル、AI 駆動開発のトレンド、1週間の AI ニュース、映像・音声・画像・音楽生成のシェア動向、アバター動画ツールのランキングをまとめた週次レポート。
 
 ## 公開サイト
 
 HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次の実行では、同じ PR で `npm run build:pages` を走らせ、生成された `docs/` をコミットしてください。
 
 ## 前回からの主な変化
-1. **デザインの UI 1位が Fable 5.2（1393）に移った。** フラッグシップは Fable（xHigh）/ Wonder（max）/ Astra（xhigh）。WebDev（ページ日付 11/23）の 1位は Fable（xHigh、1822）のまま。複雑なコーディングのコスパは Neon を xHigh にした。FrontierCode の xhigh の点数は未公開。
-2. **pstack の節を外し、AI 駆動開発のトレンドを入れた。** 今週は Claude Ship（11/23、PR のレビューと承認方針）。映像・音声・画像の節は初掲載で、品質の投票と、10月の推定トラフィックは並びが違う。
-3. ニュース（11/21〜11/28）: Z.ai の GLM-5.4、ChatGPT のチャットタブへの GPT-6.2。Carbon の導入価格 $2/$10 は 11/30 まで。
-4. **追記。** 音楽は、歌入りの聞き比べで ACE Music v1（1161、順位幅 1-2）。公開の利用者規模があるのは Suno（1億人超。有料と売上の11月の値は無し）。映像の話題は、X の表示数で MAGI-2 が 253万。
+1. **Gemini 4 Carbon が 12/1 に値上がりし、コスパ枠の一部が Gemini 4 Neon（xHigh）に替わった。** オーケストレーションは AutomationBench 1.5 で Neon が1位、Fable 5.2 は Max を推奨にした。
+2. **映像の品質1位が Agnes Video 3.0 Preview に、話題性1位は HappyWan。** 音声に Fish Audio S3 Pro、画像に Nano Banana 3 が入った。アバター動画ツールの節を新設し、1位は HeyGen。
+3. ニュース（11/29〜12/10）: Amazon Ergo、MiniMax M4、Qwen4-35B-A3B、Anthropic と OpenAI の暗号に関する共同声明。
 
 ## 最新の月次サマリー
 - [2026-11](reports/2026/2026-11-summary.md)
@@ -20,9 +19,10 @@ HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次�
 - [2026-10](reports/2026/2026-10-summary.md)
 
 ## 最新号
-- [2026-11-28](reports/2026/2026-11-28.md)
+- [2026-12-10](reports/2026/2026-12-10.md)
 
 ## アーカイブ（新しい順）
+- [2026-12-10](reports/2026/2026-12-10.md)
 - [2026-11-28](reports/2026/2026-11-28.md)
 - [2026-11-21](reports/2026/2026-11-21.md)
 - [2026-11-14](reports/2026/2026-11-14.md)
