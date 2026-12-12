@@ -7,9 +7,9 @@
 HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次の実行では、同じ PR で `npm run build:pages` を走らせ、生成された `docs/` をコミットしてください。
 
 ## 前回からの主な変化
-1. **Gemini 4 Carbon が 12/1 に値上がりし、コスパ枠の一部が Gemini 4 Neon（xHigh）に替わった。** オーケストレーションは AutomationBench 1.5 で Neon が1位、Fable 5.2 は Max を推奨にした。
-2. **映像の品質1位が Agnes Video 3.0 Preview に、話題性1位は HappyWan。** 音声に Fish Audio S3 Pro、画像に Nano Banana 3 が入った。アバター動画ツールの節を新設し、1位は HeyGen。
-3. ニュース（11/29〜12/10）: Amazon Ergo、MiniMax M4、Qwen4-35B-A3B、Anthropic と OpenAI の暗号に関する共同声明。
+1. **GPT-6.3 Astra（12/11）が文章作成・判断、複雑なコーディング、オーケストレーションのフラッグシップに入った。** オーケストレーションのコスパは Gemini 4 Hydrogen と Kimi K3.1 Pro に、Claude 限定3位は Sonnet 5.5（Max）に替えた。
+2. **映像・音声・音楽とアバター動画ツールの順位は大きな変化なし。** 映像の話題は FLUX 3.1 Video と Seedance 2.6 の予告。画像の出典は Text-to-Image Arena の総合に戻した。
+3. ニュース（12/5〜12/12）: GPT-6.3 Astra、Claude Duet の正式提供、Anthropic のリスク報告の更新と次期モデルの学習延期、暗号研究への AI 利用をめぐる対立。
 
 ## 最新の月次サマリー
 - [2026-11](reports/2026/2026-11-summary.md)
@@ -19,9 +19,10 @@ HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次�
 - [2026-10](reports/2026/2026-10-summary.md)
 
 ## 最新号
-- [2026-12-10](reports/2026/2026-12-10.md)
+- [2026-12-12](reports/2026/2026-12-12.md)
 
 ## アーカイブ（新しい順）
+- [2026-12-12](reports/2026/2026-12-12.md)
 - [2026-12-10](reports/2026/2026-12-10.md)
 - [2026-11-28](reports/2026/2026-11-28.md)
 - [2026-11-21](reports/2026/2026-11-21.md)
