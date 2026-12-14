@@ -2,9 +2,16 @@
 import { getCollection } from 'astro:content';
 import path from 'node:path';
 import Base from '../layouts/Base.astro';
-import { parseReportFile, sortNewest, titleFromMarkdown } from '../lib/reports.mjs';
+import {
+  KIND_LABEL,
+  bulletsUnder,
+  dateParts,
+  leadFromMarkdown,
+  parseReportFile,
+  sortNewest,
+  titleFromMarkdown,
+} from '../lib/reports.mjs';
 import { readmeLead } from '../lib/readme.mjs';
-import { repoUrl } from '../../site.config.mjs';
 
 const readmePath = path.join(process.cwd(), 'README.md');
 const { title, lead } = readmeLead(readmePath);
@@ -16,34 +23,70 @@ const items = sortNewest(
     return {
       ...parsed,
       title: titleFromMarkdown(entry.body, parsed.slug),
+      lead: leadFromMarkdown(entry.body),
+      points: bulletsUnder(entry.body, '要点', 4),
+      date: dateParts(parsed.slug),
     };
   }),
 );
 
+type Item = (typeof items)[number];
+
 const weeklies = items.filter((item) => item.kind === 'weekly');
 const monthlies = items.filter((item) => item.kind === 'monthly');
 const others = items.filter((item) => item.kind === 'other');
-const latest = weeklies[0];
+const [latest, ...olderWeeklies] = weeklies;
+
+/** 週次のアーカイブを月ごとにまとめる（新しい順のまま）。 */
+const byMonth: { key: string; label: string; items: Item[] }[] = [];
+for (const item of olderWeeklies) {
+  const key = item.date?.monthKey ?? 'other';
+  const label = item.date ? `${item.date.year}年${item.date.month}月` : 'その他';
+  let group = byMonth.at(-1);
+  if (!group || group.key !== key) {
+    group = { key, label, items: [] };
+    byMonth.push(group);
+  }
+  group.items.push(item);
+}
 
 function hrefFor(item: { year: string; slug: string }) {
   return `${import.meta.env.BASE_URL}reports/${item.year}/${item.slug}/`;
 }
 ---
 
-<Base title={title} description={lead}>
+<Base title={title} description={lead} home>
   <main id="main" class="wrap">
     <header class="hero">
+      <p class="eyebrow">週次で更新</p>
       <h1>{title}</h1>
       {lead && <p class="lead">{lead}</p>}
     </header>
 
-    <section aria-labelledby="latest-heading">
-      <h2 id="latest-heading">最新号</h2>
+    <section class="block" aria-labelledby="latest-heading">
+      <div class="block-head">
+        <h2 id="latest-heading">最新号</h2>
+      </div>
       {
         latest ? (
           <a class="latest" href={hrefFor(latest)}>
-            <span class="latest-kicker">週次レポート</span>
+            <span class="latest-meta">
+              <span class="badge badge-weekly">{KIND_LABEL.weekly}</span>
+              {latest.date && <span class="latest-date">{latest.date.label}</span>}
+            </span>
             <span class="latest-title">{latest.title}</span>
+            {latest.lead && <span class="latest-lead">{latest.lead}</span>}
+            {latest.points.length > 0 && (
+              <span class="latest-points">
+                <span class="latest-points-label">今週の要点</span>
+                <span class="latest-points-list">
+                  {latest.points.map((point) => (
+                    <span class="latest-point">{point}</span>
+                  ))}
+                </span>
+              </span>
+            )}
+            <span class="latest-cta">この号を読む</span>
           </a>
         ) : (
           <p class="empty">週次レポートはまだありません。</p>
@@ -51,15 +94,21 @@ function hrefFor(item: { year: string; slug: string }) {
       }
     </section>
 
-    <section aria-labelledby="monthly-heading">
-      <h2 id="monthly-heading">月次サマリー</h2>
-      <p class="section-note">新しい順</p>
+    <section class="block" aria-labelledby="monthly-heading">
+      <div class="block-head">
+        <h2 id="monthly-heading">月次サマリー</h2>
+        <p class="block-note">新しい順</p>
+      </div>
       {
         monthlies.length > 0 ? (
-          <ul class="archive">
+          <ul class="cards">
             {monthlies.map((item) => (
               <li>
-                <a href={hrefFor(item)}>{item.title}</a>
+                <a class="card" href={hrefFor(item)}>
+                  <span class="badge badge-monthly">{KIND_LABEL.monthly}</span>
+                  <span class="card-date">{item.date?.label ?? item.slug}</span>
+                  <span class="card-title">{item.title}</span>
+                </a>
               </li>
             ))}
           </ul>
@@ -69,44 +118,53 @@ function hrefFor(item: { year: string; slug: string }) {
       }
     </section>
 
-    <section aria-labelledby="archive-heading">
-      <h2 id="archive-heading">アーカイブ</h2>
-      <p class="section-note">週次レポート、新しい順</p>
+    <section class="block" aria-labelledby="archive-heading">
+      <div class="block-head">
+        <h2 id="archive-heading">アーカイブ</h2>
+        <p class="block-note">週次レポート、新しい順</p>
+      </div>
       {
-        weeklies.length > 0 ? (
-          <ul class="archive">
-            {weeklies.map((item) => (
-              <li>
-                <a href={hrefFor(item)}>{item.title}</a>
-              </li>
-            ))}
-          </ul>
+        byMonth.length > 0 ? (
+          byMonth.map((group) => (
+            <div class="month">
+              <h3 class="month-label">{group.label}</h3>
+              <ul class="archive">
+                {group.items.map((item) => (
+                  <li>
+                    <a href={hrefFor(item)}>
+                      <span class="archive-date">{item.date?.label ?? item.slug}</span>
+                      <span class="archive-title">{item.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
         ) : (
-          <p class="empty">週次レポートはまだありません。</p>
+          <p class="empty">過去の週次レポートはまだありません。</p>
         )
       }
     </section>
 
     {
       others.length > 0 && (
-        <section aria-labelledby="other-heading">
-          <h2 id="other-heading">アドホック調査</h2>
-          <ul class="archive">
+        <section class="block" aria-labelledby="other-heading">
+          <div class="block-head">
+            <h2 id="other-heading">アドホック調査</h2>
+          </div>
+          <ul class="cards">
             {others.map((item) => (
               <li>
-                <a href={hrefFor(item)}>{item.title}</a>
+                <a class="card" href={hrefFor(item)}>
+                  <span class="badge badge-other">{KIND_LABEL.other}</span>
+                  <span class="card-date">{item.date?.label ?? item.slug}</span>
+                  <span class="card-title">{item.title}</span>
+                </a>
               </li>
             ))}
           </ul>
         </section>
       )
     }
-
-    <footer class="site-footer">
-      <p>
-        <a href={repoUrl}>リポジトリ</a>
-        。改善ログと実行記録はリポジトリ内だけにあります。
-      </p>
-    </footer>
   </main>
 </Base>

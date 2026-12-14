@@ -1,13 +1,17 @@
 ---
 import '../styles/global.css';
+import { repoUrl } from '../../site.config.mjs';
 
 interface Props {
   title: string;
   description?: string;
+  /** 一覧ページでは「一覧へ戻る」を出さない。 */
+  home?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, home = false } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -15,13 +19,28 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.u
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
   </head>
   <body>
     <a class="skip" href="#main">本文へ</a>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="topbar-home" href={base}>
+          <span class="topbar-mark" aria-hidden="true"></span>AI Survey Report
+        </a>
+        {!home && <a class="topbar-back" href={base}>一覧へ戻る</a>}
+      </div>
+    </header>
     <slot />
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a href={base}>一覧</a>
+        <a href={repoUrl}>リポジトリ</a>
+        <span>改善ログと実行記録はリポジトリ内だけにあります。</span>
+      </div>
+    </footer>
   </body>
 </html>
