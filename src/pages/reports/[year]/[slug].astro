@@ -1,40 +1,113 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import { leadFromMarkdown, parseReportFile, titleFromMarkdown } from '../../../lib/reports.mjs';
+import {
+  KIND_LABEL,
+  dateParts,
+  leadFromMarkdown,
+  parseReportFile,
+  sortNewest,
+  titleFromMarkdown,
+} from '../../../lib/reports.mjs';
 
 export async function getStaticPaths() {
   const entries = await getCollection('reports');
-  return entries.map((entry) => {
-    const { year, slug } = parseReportFile(entry.filePath ?? entry.id);
+  const all = sortNewest(
+    entries.map((entry) => {
+      const parsed = parseReportFile(entry.filePath ?? entry.id);
+      return { ...parsed, title: titleFromMarkdown(entry.body, parsed.slug), entry };
+    }),
+  );
+  return all.map((item) => {
+    // 同じ種類の中で、ひとつ新しい号とひとつ古い号。
+    const sameKind = all.filter((other) => other.kind === item.kind);
+    const at = sameKind.indexOf(item);
+    const link = (other: (typeof all)[number] | undefined) =>
+      other ? { year: other.year, slug: other.slug, title: other.title } : null;
     return {
-      params: { year, slug },
-      props: { entry },
+      params: { year: item.year, slug: item.slug },
+      props: { entry: item.entry, newer: link(sameKind[at - 1]), older: link(sameKind[at + 1]) },
     };
   });
 }
 
-const { entry } = Astro.props;
+const { entry, newer, older } = Astro.props;
 const parsed = parseReportFile(entry.filePath ?? entry.id);
 const title = titleFromMarkdown(entry.body, parsed.slug);
 const description = leadFromMarkdown(entry.body);
-const { Content } = await render(entry);
-const home = import.meta.env.BASE_URL;
+const date = dateParts(parsed.slug);
+const kindLabel = KIND_LABEL[parsed.kind as keyof typeof KIND_LABEL];
+const { Content, headings } = await render(entry);
+const toc = (headings ?? []).filter((heading) => heading.depth === 2 || heading.depth === 3);
+const base = import.meta.env.BASE_URL;
+const hrefFor = (item: { year: string; slug: string }) => `${base}reports/${item.year}/${item.slug}/`;
 ---
 
 <Base title={title} description={description}>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="topbar-home" href={home}>AI Survey Report</a>
-      <a class="topbar-back" href={home}>一覧へ戻る</a>
-    </div>
-  </header>
   <main id="main" class="wrap wide">
-    <article class="prose">
-      <Content />
-    </article>
-    <footer class="site-footer">
-      <p><a href={home}>一覧へ戻る</a></p>
-    </footer>
+    <div class="report-meta">
+      <span class={`badge badge-${parsed.kind}`}>{kindLabel}</span>
+      {date && <span class="report-date">{date.label}</span>}
+    </div>
+
+    <div class={toc.length > 0 ? 'report-layout has-toc' : 'report-layout'}>
+      {
+        toc.length > 0 && (
+          <nav class="toc" aria-label="目次">
+            <details class="toc-box" id="toc-box">
+              <summary>目次</summary>
+              <ol class="toc-list">
+                {toc.map((heading) => (
+                  <li class={`toc-d${heading.depth}`}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )
+      }
+
+      <article class="prose">
+        <Content />
+      </article>
+    </div>
+
+    {
+      (newer || older) && (
+        <nav class="pager" aria-label="前後の号">
+          {older ? (
+            <a class="pager-link pager-older" href={hrefFor(older)}>
+              <span class="pager-dir">前の号</span>
+              <span class="pager-title">{older.title}</span>
+            </a>
+          ) : (
+            <span />
+          )}
+          {newer && (
+            <a class="pager-link pager-newer" href={hrefFor(newer)}>
+              <span class="pager-dir">次の号</span>
+              <span class="pager-title">{newer.title}</span>
+            </a>
+          )}
+        </nav>
+      )
+    }
   </main>
+  <script is:inline>
+    // 広い画面では目次を横に開いたままにし、スマホでは畳んでおく。
+    (() => {
+      const box = document.getElementById('toc-box');
+      if (!box) return;
+      const wide = window.matchMedia('(min-width: 68rem)');
+      const sync = () => {
+        box.open = wide.matches;
+      };
+      sync();
+      wide.addEventListener('change', sync);
+      box.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement && !wide.matches) box.open = false;
+      });
+    })();
+  </script>
 </Base>

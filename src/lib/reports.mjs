@@ -115,3 +115,69 @@ export function sortNewest(items) {
     return b.slug.localeCompare(a.slug);
   });
 }
+
+const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
+/**
+ * スラッグ先頭の ISO 日付を一覧用の表記にする。日付が無ければ null。
+ * @param {string} slug
+ */
+export function dateParts(slug) {
+  const match = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(slug);
+  if (!match) return null;
+  const [, y, m, d] = match;
+  const year = Number(y);
+  const month = Number(m);
+  if (!d) {
+    return { year, month, day: null, weekday: null, monthKey: `${y}-${m}`, label: `${year}年${month}月` };
+  }
+  const day = Number(d);
+  const weekday = WEEKDAYS[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+  return { year, month, day, weekday, monthKey: `${y}-${m}`, label: `${month}/${day}（${weekday}）` };
+}
+
+/**
+ * Markdown の一行を、リンク・強調・コード・出典記号を外した素の文にする。
+ * @param {string} text
+ */
+export function plainText(text) {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[[A-Z]{1,3}\d*\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * 見出しに keyword を含む ## 節の、最上位の箇条書きを素の文で返す。
+ * 箇条が太字で始まるときは、その太字の部分だけを取る。
+ * @param {string | undefined} markdown
+ * @param {string} keyword
+ * @param {number} [limit]
+ */
+export function bulletsUnder(markdown, keyword, limit = 4) {
+  if (!markdown) return [];
+  const lines = markdown.split(/\r?\n/);
+  const start = lines.findIndex((line) => /^##\s/.test(line) && line.includes(keyword));
+  if (start === -1) return [];
+  /** @type {string[]} */
+  const out = [];
+  for (const line of lines.slice(start + 1)) {
+    if (/^#{1,6}\s/.test(line)) break;
+    const item = /^[-*]\s+(.+)$/.exec(line);
+    if (!item) continue;
+    const bold = /^\*\*(.+?)\*\*/.exec(item[1]);
+    out.push(plainText(bold ? bold[1] : item[1]));
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+/** 一覧と各ページで使う、種類ごとの表示名。 */
+export const KIND_LABEL = {
+  weekly: '週次レポート',
+  monthly: '月次サマリー',
+  other: 'アドホック調査',
+};
