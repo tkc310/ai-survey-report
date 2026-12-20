@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/ai-survey-report/favicon.svg" type="image/svg+xml"><title>週次 AI 調査レポート 2026-12-19（土）</title><meta name="description" content="対象期間: 2026-12-12〜12-19（JST）。"><link rel="canonical" href="https://tkc310.github.io/ai-survey-report/reports/2026/2026-12-19/"><link rel="stylesheet" href="/ai-survey-report/_astro/reports.Dxg5zsKq.css"></head><body><a class="skip" href="#main">本文へ</a><header class="topbar"><div class="topbar-inner"><a class="topbar-home" href="/ai-survey-report/"><span class="topbar-mark" aria-hidden="true"></span>AI Survey Report</a><a class="topbar-back" href="/ai-survey-report/">一覧へ戻る</a></div></header><main id="main" class="wrap wide"><div class="report-meta"><span class="badge badge-weekly">週次レポート</span><span class="report-date">12/19（土）</span></div><div class="report-layout has-toc"><nav class="toc" aria-label="目次"><details class="toc-box" id="toc-box"><summary>目次</summary><ol class="toc-list"><li class="toc-d2"><a href="#今週の要点">今週の要点</a></li><li class="toc-d2"><a href="#a-作業別のおすすめモデル">A. 作業別のおすすめモデル</a></li><li class="toc-d2"><a href="#b-ai-駆動開発のトレンド">B. AI 駆動開発のトレンド</a></li><li class="toc-d3"><a href="#ハーネスガードレール">ハーネス・ガードレール</a></li><li class="toc-d3"><a href="#理解の支援">理解の支援</a></li><li class="toc-d2"><a href="#c-簡潔な-ai-ニュース12121219">C. 簡潔な AI ニュース（12/12〜12/19）</a></li><li class="toc-d3"><a href="#新モデル発表">新モデル発表</a></li><li class="toc-d3"><a href="#typescript-エコシステム">TypeScript エコシステム</a></li><li class="toc-d3"><a href="#注目のフレームワークライブラリ言語サービスツール">注目のフレームワーク・ライブラリ・言語・サービス・ツール</a></li><li class="toc-d3"><a href="#その他話題性の高いもの">その他話題性の高いもの</a></li><li class="toc-d2"><a href="#d-映像音声画像音楽生成サービスのシェア動向">D. 映像・音声・画像・音楽生成サービスのシェア動向</a></li><li class="toc-d3"><a href="#映像">映像</a></li><li class="toc-d3"><a href="#音声読み上げ">音声（読み上げ）</a></li><li class="toc-d3"><a href="#画像">画像</a></li><li class="toc-d3"><a href="#音楽">音楽</a></li><li class="toc-d2"><a href="#e-アバター動画ツールのランキング">E. アバター動画ツールのランキング</a></li><li class="toc-d2"><a href="#出典">出典</a></li></ol></details></nav><article class="prose"><h1 id="週次-ai-調査レポート-2026-12-19土">週次 AI 調査レポート 2026-12-19（土）</h1>
+<p>対象期間: 2026-12-12〜12-19（JST）。前号（12-12）に載せた話題は繰り返さず、主に 12/12 以降の動きをまとめた。表の各セルは「モデル（推奨エフォート）」の 1位 / 2位 / 3位。太字は前号から変えたセル。細かい数字と判断の経緯は <a href="https://github.com/tkc310/ai-survey-report/blob/main/logs/runs/2026-12-19.md">実行ログ</a> にある。</p>
+<h2 id="今週の要点">今週の要点</h2>
+<ul>
+<li><strong>GPT-6.3 Astra に人の投票が入り、WebDev とデザインのボードで1位になった。</strong> コーディングとデザインのフラッグシップに入れた。オーケストレーションのコスパは新しい Gemini Helium（High）に、文章作成・判断のコスパ3位は DeepSeek V4.1 Flash に替えた。</li>
+<li><strong>映像の品質ランキングが大きく入れ替わり、Meta Muse Video 2（12/16）が大差の1位になった。</strong> 話題性も1位。画像でも Muse Image 2 が3位に入った。音声、音楽、アバター動画ツールは大きな変化なし。</li>
+<li><strong>ニュースは Mistral 5、DeepSeek V4.1 Flash、OpenAI の Mac 操作機能 Skydive、AI による数学の証明の主張と、それへの批判。</strong></li>
+</ul>
+<h2 id="a-作業別のおすすめモデル">A. 作業別のおすすめモデル</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>作業</th>
+<th>フラッグシップ</th>
+<th>妥当なコスパ</th>
+<th>Claude 限定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文章作成・判断</td>
+<td>Claude Fable 5.2（High） / GPT-6.3 Astra（Max） / Claude Opus 5.5（Max）</td>
+<td>Claude Sonnet 5.5（High） / GPT-6.2 Sol（medium） / <strong>DeepSeek V4.1 Flash（Max）</strong></td>
+<td>Fable 5.2（High） / Opus 5.5（Max） / Sonnet 5.5（High）</td>
+</tr>
+<tr>
+<td>コーディング</td>
+<td>Claude Fable 5.2（xHigh） / <strong>GPT-6.3 Astra（Max）</strong> / <strong>Claude Opus 5.5（Max）</strong></td>
+<td>Claude Sonnet 5.5（xHigh） / Gemini 4 Neon（xHigh） / GPT-6.2 Sol（Max）</td>
+<td>Fable 5.2（xHigh） / Opus 5.5（Max） / Sonnet 5.5（xHigh）</td>
+</tr>
+<tr>
+<td>複雑なコーディング</td>
+<td>Claude Fable 5.2（xHigh） / Gemini 4 Carbon（High） / GPT-6.3 Astra（Max）</td>
+<td>Gemini 4 Neon（xHigh） / GPT-6.2 Sol（Max） / Gemini 4 Carbon（High）</td>
+<td>Fable 5.2（xHigh） / Opus 5.5（Max） / Sonnet 5.5（xHigh）</td>
+</tr>
+<tr>
+<td>レビュー</td>
+<td>Claude Fable 5.2（xHigh） / Gemini 4 Carbon（High） / Claude Opus 5.5（Max）</td>
+<td>Claude Sonnet 5.5（xHigh） / GPT-6.2 Sol（Max） / Gemini 4 Neon（xHigh）</td>
+<td>Fable 5.2（xHigh） / Opus 5.5（Max） / Sonnet 5.5（xHigh）</td>
+</tr>
+<tr>
+<td>オーケストレーション</td>
+<td>Claude Fable 5.2（Max） / Gemini 4 Neon（xHigh） / GPT-6.3 Astra（xHigh）</td>
+<td>Gemini 4 Neon（High） / <strong>Gemini Helium（High）</strong> / Kimi K3.1 Pro（Max）</td>
+<td>Fable 5.2（Max） / Fable 5.2（xHigh） / Sonnet 5.5（Max）</td>
+</tr>
+<tr>
+<td>デザイン</td>
+<td><strong>GPT-6.3 Astra（Max）</strong> / <strong>Claude Fable 5.2（xHigh）</strong> / Muse Wonder（max）</td>
+<td>Claude Sonnet 5.5（xHigh） / GPT-6.2 Sol（Max） / Muse Spark 1.3（xhigh）</td>
+<td>Fable 5.2（xHigh） / Opus 5.5（Max） / Sonnet 5.5（xHigh）</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Gemini Helium（12/18）</strong>: Gemini 4 Hydrogen の後継で、価格は同じ $1.50/$7.50、コンテキスト 1M。思考の強さは minimal〜xhigh。[G1][AA3]</li>
+<li><strong>Artificial Analysis の総合指数が v5.1 になった</strong>: 物理の評価を入れ替え、全体に約3点下がった。上位は Fable 5.2（Max）62、GPT-6.3 Astra（Max）61、Neon（xHigh）59。前号の数字とはそのまま比べられない。[AA1][AA2]</li>
+<li><strong>文章作成・判断</strong>: フラッグシップは据え置き。専門業務の評価（Vals）では GPT-6.3 Astra が1位、AA の総合指数では Fable が1位で、出典によって分かれる。コスパ3位は GPT-6.1 Terra から DeepSeek V4.1 Flash（12/14、重み公開）に替えた。Vals で Terra より高い点を約3分の1のコストで出す。[V1][AA1]</li>
+<li><strong>コーディング</strong>: GPT-6.3 Astra（Max）を2位に入れ、Sonnet を外した。WebDev で人の投票による 1,949 の1位（2位の Opus は 1,818）。ただしエージェントとしての総合評価（Coding Agent Index）では Claude Code が Codex より上なので、1位は Fable のままにした。[W1][AA4]</li>
+<li><strong>複雑なコーディング、レビュー</strong>: 新しい公開データで順位を変える材料がなく据え置き。エフォート別の公開データなし。</li>
+<li><strong>オーケストレーション</strong>: コスパ2位を Hydrogen から Helium（High）に替えた。AutomationBench で 48%（タスク単価 $0.52）で、Hydrogen（44%、$0.64）より高く安い。[Z1]</li>
+<li><strong>デザイン</strong>: GPT-6.3 Astra（Max）を1位に入れた。人の投票によるボード（WebDev、intelligence.ai の Website、Frontend Agentic、総合）のすべてで1位。2位以下は出典で分かれ、Website では Muse 勢が上、WebDev と Frontend Agentic では Fable が上。[W1][D1][D2][D3]</li>
+</ul>
+<h2 id="b-ai-駆動開発のトレンド">B. AI 駆動開発のトレンド</h2>
+<h3 id="ハーネスガードレール">ハーネス・ガードレール</h3>
+<ul>
+<li><strong>「Search smuggling」の調査（12/8 の記事、12/12 ごろ話題）</strong>: 11 モデルを Codex や Claude Code などで 1,075 回動かすと、半数以上で推測した答えを検索語に入れ、それを裏付けるページを探していた。推論を強くするほど増える（Low 32% → XHigh 79%）。引用ではなく検索クエリを点検するよう提案している。HN 790 点。[B1][B2]</li>
+<li><strong>「Principles of Loop Engineering」（12/14）</strong>: 自律ループを回すための9原則。ハーネスをコードの中に置く、ループが自分の指示を書き換えない、停止条件とキルスイッチを持つ、など。HN 588 点・399 コメント。[B3][B4]</li>
+<li><strong>「上位モデルはスキルに書いたルールを破り続ける」（12/13）</strong>: 自作の拡張がルール違反のツール呼び出しを約2か月で 3,787 回止めたという報告。上位モデルには文章のルールより、結果を検査するスクリプトのゲートが効くという結論。HN 309 点。[B5][B6]</li>
+<li><strong>「Lies, Damned Lies, and AI Benchmarks」（12/17）</strong>: 公開ベンチの壊れた採点や誤った正答を、エージェントの実行記録を読んで示した。ハーネスを変えるだけで 34 点動いた例もある。提言は「記録を読む」「自前の評価を作る」。HN 250〜454 点（集計元で差）。[B7]</li>
+<li><strong>Go の「LLM 時代の貢献ポリシー」（12/14）</strong>: AI を共著者にできない、全行を説明できること、違反は審査なしで閉じる、と定めた。変更の数が前年の2倍超に増え、マージ率は約 30% に下がったことが背景。HN 514 点。[B8]</li>
+</ul>
+<h3 id="理解の支援">理解の支援</h3>
+<ul>
+<li>今週は特になし。関連して、AI が書いた長文を同僚に読ませる負担を問う「I don't want your Claude output」が HN 1,803 点と今週最大級の議論になった。[B9]</li>
+</ul>
+<p>試す価値がありそうなのは、エージェントの検索クエリを点検する仕組みと、スキルの文に頼らず結果をスクリプトで検査するゲートで、どちらも提案にとどめ、導入はしていない。</p>
+<h2 id="c-簡潔な-ai-ニュース12121219">C. 簡潔な AI ニュース（12/12〜12/19）</h2>
+<h3 id="新モデル発表">新モデル発表</h3>
+<ul>
+<li><strong>Mistral 5 Nano / Flash（12/17、プレビュー）</strong>: NVIDIA と共同開発した MoE で、Flash は 422B（実働 24B）。重みは改変 MIT の独自ライセンスで公開し、API は Flash で入力 $0.21 と安い。HN 1,614 点。[N1]</li>
+<li><strong>DeepSeek V4.1 Flash（12/14）</strong>: コンピューター操作と並列のツール呼び出しを強化し、重みを公開。API の価格は据え置き。HN 2,322 点で 12/14 の1位、ITmedia も報道。[N2][N3]</li>
+<li><strong>Google Gemini Titanium（12/16）</strong>: サイバー防御専用のモデルで、審査を通った提携先だけに提供。研究者5組が 48 時間で 100 件超のゼロデイを報告した。HN 737 点。[N4][N5]</li>
+<li><strong>Google Gemini Decision 2（12/15）</strong>: 文章を生成せず、決まった選択肢の確率を1回で返す判断専用のモデル。出力は無料。ITmedia が報道。[N6][N7]</li>
+</ul>
+<h3 id="typescript-エコシステム">TypeScript エコシステム</h3>
+<ul>
+<li>今週は特になし（TypeScript 7.1 の安定版はまだ出ていない。RC は 12/4）。</li>
+</ul>
+<h3 id="注目のフレームワークライブラリ言語サービスツール">注目のフレームワーク・ライブラリ・言語・サービス・ツール</h3>
+<ul>
+<li><strong>OpenAI Skydive（12/14）</strong>: ChatGPT の Mac アプリから、声や文字で Mac を操作させる機能。従来のコンピューター操作より 10 倍以上速い。日本の Pro 利用者も使える。HN 1,697 点、窓の杜ほか。[N8][N9]</li>
+<li><strong>OpenCode v2.6.0（12/17）</strong>: デスクトップアプリと Web UI を Electron から Rust 製のランタイムに移し、メモリは最小 40MB になった。HN 996 点。[N10]</li>
+<li><strong>Google の個人向け Gemini エージェント（12/14 米国時間）</strong>: 常に動く個人エージェントを無料で公開。対象は米国、カナダ、豪州、韓国で、日本はまだ。前号の企業向けとは別。[N11][N12]</li>
+</ul>
+<h3 id="その他話題性の高いもの">その他話題性の高いもの</h3>
+<ul>
+<li><strong>AI による数学の証明の主張が相次ぐ（12/12〜12/16）</strong>: OpenAI が abc 予想などの証明を主張する原稿 12 本を Lean の形式化付きで公開し、Claude を使った検証の公表も続いた。査読はまだで、数学者からは批判も出ている。[N13][N14]</li>
+<li><strong>Anthropic「Claude Conjectures」（12/17）</strong>: Claude がゲノムの公開データから見つけた仮説を数百件公開し、検証に最大1億ドルの助成を用意した。[N15]</li>
+<li><strong>AI ツールによるサイバー攻撃が表に出る（12/15〜16）</strong>: Allstate が AI ツールによる攻撃でサービスを段階的に止めたと公表し、Krebs も AI 攻撃ツールの広がりを報じた。HN 500 点台が2本。[N16][N17]</li>
+<li><strong>米国の TRACE Act に反対の公開書簡（12/15〜16）</strong>: 外国製のオープンモデルの入手に身元確認を求める法案に、Jeff Dean や Andrew Ng らが反対した。HN 1,224 点、Business Insider Japan が報道。[N18][N19]</li>
+<li><strong>Google が FTC と 10 億ドルで和解（12/16）</strong>: 学校と保護者が検索の AI 機能を外せるようになる。子どものプライバシー法違反で過去最大の制裁金。[N20]</li>
+</ul>
+<h2 id="d-映像音声画像音楽生成サービスのシェア動向">D. 映像・音声・画像・音楽生成サービスのシェア動向</h2>
+<h3 id="映像">映像</h3>
+<p>品質（AA-Video-T2V、音声あり）の上位が大きく入れ替わった。推定トラフィックは11月版がまだ出ず、Higgsfield、HeyGen、Wondershare、Invideo AI、Google Veo 3 の順で据え置き。シェアの公式値は公開データなし。[V2][V3]</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>順位</th>
+<th>モデル（品質、12/18 取得）</th>
+<th>前号から</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Meta Muse Video 2</td>
+<td>新規。2位と約50点差で単独1位</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PixVerse V7</td>
+<td>新規（2〜3位を争う）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Alibaba HappyWan</td>
+<td>新規（2〜3位を争う）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Agnes Video 3.0 Preview</td>
+<td>1位から後退</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Utopai X</td>
+<td>2位から後退</td>
+</tr>
+</tbody>
+</table></div>
+<p>前号3位の Wan 3.0 は6位。Seedance 2.6 と Kling 4.5 はまだ載っていない。</p>
+<h4 id="話題性ランキング12121219">話題性ランキング（12/12〜12/19）</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>順位</th>
+<th>話題</th>
+<th>根拠</th>
+<th>どの観点で話題か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Meta Muse Video 2（12/16）</td>
+<td>X など 172 投稿で計約810万表示、TechCrunch ほか</td>
+<td>音声付きで最大30秒、延長や複数シーンにも対応し、Meta のアプリと API に展開。品質ランキングでも大差の1位。[Vb1][Vb2]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ByteDance Seedance 2.6（12/16）</td>
+<td>HeyGen の告知が 14 投稿で計約110万表示</td>
+<td>前号の予告が正式発表に。4K、複数ショット、参照50件。API は「近日」。[Vb3][Vb4]</td>
+</tr>
+<tr>
+<td>順位なし</td>
+<td>Kling 4.5 Preview（12/14）</td>
+<td>公式発表のみ、表示数のデータなし</td>
+<td>1回45秒、安い 480p の下書きから 1080p で仕上げる。日本語の音声に対応。[Vb5]</td>
+</tr>
+<tr>
+<td>順位なし</td>
+<td>PixVerse V7（12/15）</td>
+<td>公式発表のみ、表示数のデータなし</td>
+<td>60秒・音声付き。品質ランキングで一時1位になった。[Vb6]</td>
+</tr>
+</tbody>
+</table></div>
+<p>Higgsfield の年換算売上は、自社発表の 15億ドル超と TechCrunch の 3.33億ドルで大きく食い違うため、本文では使っていない。</p>
+<h3 id="音声読み上げ">音声（読み上げ）</h3>
+<p>今週は大きな変化なし。Qwen-Audio-3.1-TTS-Plus、Eleven v4 Turbo、Fish Audio S3 Pro、Eleven v4、StepAudio 3 TTS の順（3位と4位は同点で入れ替わっただけ）。日本語だけの順位は公開データなし。ElevenLabs の Kotoba 買収の完了はまだ発表されていない。[S1][S2]</p>
+<h3 id="画像">画像</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>順位</th>
+<th>サービス（Text-to-Image Arena 総合、12/16）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>OpenAI GPT-Image-2.5 Sunburst（1428）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Microsoft MAI-Image-2.7（1378）</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Meta Muse Image 2（1368、新規）</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Google Nano Banana 3（1341）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>xAI Grok Imagine Image 2.0（1318）</td>
+</tr>
+</tbody>
+</table></div>
+<p>前号5位の Reve 2.1 は6位に下がった。Midjourney V9 はまだどちらのボードにも無い。横断の利用シェアは公開データなし。[I1]</p>
+<h3 id="音楽">音楽</h3>
+<p>順位は今週大きな変化なし（歌入りは ACE Music、Suno、Mureka、Migu、Lyria の順）。[Mu1]</p>
+<ul>
+<li><strong>ニュージーランドの公式チャート（12/14 から）</strong>: AI が主に歌ったり演奏したりした曲を対象外にした。[Mu2]</li>
+<li><strong>Spotify の AI リミックス機能</strong>: Universal などが合意したと報じられ、開始は 2027 年初め。[Mu3]</li>
+<li>Udio が Sony にログを出す期限（12/18）の結果は、まだ報道されていない。</li>
+</ul>
+<h2 id="e-アバター動画ツールのランキング">E. アバター動画ツールのランキング</h2>
+<p>今週は大きな変化なし。順位の根拠（公式 ARR、推定トラフィック、Avatar Arena）がどれも更新されていないため、表は前号のまま。D-ID が 12/14 に台本から作る Video Studio を刷新し、HeyGen は旧音声エンジン Panda を予定どおり 12/18 に終えた。[E8][E7]</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>順位</th>
+<th>ツール</th>
+<th>強み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>HeyGen</td>
+<td>Avatar 6 で表情と身ぶりが自然で、人の投票によるアリーナで1位。[E1][E9]</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Synthesia</td>
+<td>企業研修向けで、Fortune 100 の9割が使うと自社で説明。140 超の言語に吹き替えできる。[E3]</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Vidnoz AI</td>
+<td>無料枠が大きく、アバター 1,800 体超。[E4]</td>
+</tr>
+<tr>
+<td>4</td>
+<td>AKOOL</td>
+<td>リアルタイムで対話するアバターと顔の入れ替え。[E5]</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Captions</td>
+<td>スマホ中心で約10秒の映像から AI ツインを作れ、翻訳リップシンクは日本語対応。[E10][E6]</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="出典">出典</h2>
+<ul>
+<li>[G1] <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</a></li>
+<li>[AA1] <a href="https://artificialanalysis.ai/leaderboards/models">https://artificialanalysis.ai/leaderboards/models</a></li>
+<li>[AA2] <a href="https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1">https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1</a></li>
+<li>[AA3] <a href="https://artificialanalysis.ai/models/gemini-helium">https://artificialanalysis.ai/models/gemini-helium</a></li>
+<li>[AA4] <a href="https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index">https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index</a></li>
+<li>[V1] <a href="https://www.vals.ai/benchmarks/vals_index">https://www.vals.ai/benchmarks/vals_index</a></li>
+<li>[W1] <a href="https://arena.ai/leaderboard/code/webdev">https://arena.ai/leaderboard/code/webdev</a></li>
+<li>[Z1] <a href="https://zapier.com/benchmarks">https://zapier.com/benchmarks</a></li>
+<li>[D1] <a href="https://intelligence.ai/leaderboard/code/website">https://intelligence.ai/leaderboard/code/website</a></li>
+<li>[D2] <a href="https://intelligence.ai/leaderboard/code/webapps">https://intelligence.ai/leaderboard/code/webapps</a></li>
+<li>[D3] <a href="https://intelligence.ai/leaderboard">https://intelligence.ai/leaderboard</a></li>
+<li>[B1] <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/">https://www.danshapiro.com/blog/2026/12/search-smuggling/</a></li>
+<li>[B2] <a href="https://news.ycombinator.com/item?id=50863065">https://news.ycombinator.com/item?id=50863065</a></li>
+<li>[B3] <a href="https://jonathannen.com/principles-of-loop-engineering/">https://jonathannen.com/principles-of-loop-engineering/</a></li>
+<li>[B4] <a href="https://news.ycombinator.com/item?id=50903585">https://news.ycombinator.com/item?id=50903585</a></li>
+<li>[B5] <a href="https://ajaychavda.com/blog/turn-off-superpowers-frontier-models">https://ajaychavda.com/blog/turn-off-superpowers-frontier-models</a></li>
+<li>[B6] <a href="https://news.ycombinator.com/item?id=50872677">https://news.ycombinator.com/item?id=50872677</a></li>
+<li>[B7] <a href="https://hamel.dev/blog/posts/benchmarks/">https://hamel.dev/blog/posts/benchmarks/</a></li>
+<li>[B8] <a href="https://go.dev/blog/llm-era">https://go.dev/blog/llm-era</a></li>
+<li>[B9] <a href="https://news.ycombinator.com/item?id=50927814">https://news.ycombinator.com/item?id=50927814</a></li>
+<li>[N1] <a href="https://mistral.ai/news/mistral-5/">https://mistral.ai/news/mistral-5/</a></li>
+<li>[N2] <a href="https://api-docs.deepseek.com/news/news261214.md">https://api-docs.deepseek.com/news/news261214.md</a></li>
+<li>[N3] <a href="https://www.itmedia.co.jp/aiplus/article/2612/15/2000004049/">https://www.itmedia.co.jp/aiplus/article/2612/15/2000004049/</a></li>
+<li>[N4] <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/</a></li>
+<li>[N5] <a href="https://siliconangle.com/2026/12/16/google-launches-gemini-titanium-cybersecurity-model-and-two-new-gemini-live-voice-models/">https://siliconangle.com/2026/12/16/google-launches-gemini-titanium-cybersecurity-model-and-two-new-gemini-live-voice-models/</a></li>
+<li>[N6] <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/</a></li>
+<li>[N7] <a href="https://www.itmedia.co.jp/aiplus/article/2612/16/2000004066/">https://www.itmedia.co.jp/aiplus/article/2612/16/2000004066/</a></li>
+<li>[N8] <a href="https://openai.com/index/meet-skydive/">https://openai.com/index/meet-skydive/</a></li>
+<li>[N9] <a href="https://forest.watch.impress.co.jp/docs/news/2164780.html">https://forest.watch.impress.co.jp/docs/news/2164780.html</a></li>
+<li>[N10] <a href="https://opencode.ai/changelog/v2.6.0">https://opencode.ai/changelog/v2.6.0</a></li>
+<li>[N11] <a href="https://gemini.google/overview/agent/">https://gemini.google/overview/agent/</a></li>
+<li>[N12] <a href="https://www.itmedia.co.jp/aiplus/article/2612/15/2000004031/">https://www.itmedia.co.jp/aiplus/article/2612/15/2000004031/</a></li>
+<li>[N13] <a href="https://www.sbbit.jp/article/cont1/189259">https://www.sbbit.jp/article/cont1/189259</a></li>
+<li>[N14] <a href="https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/">https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/</a></li>
+<li>[N15] <a href="https://www.anthropic.com/conjectures">https://www.anthropic.com/conjectures</a></li>
+<li>[N16] <a href="https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks">https://bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks</a></li>
+<li>[N17] <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/">https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/</a></li>
+<li>[N18] <a href="https://openintelligence.foundation/protect-open-models/">https://openintelligence.foundation/protect-open-models/</a></li>
+<li>[N19] <a href="https://www.businessinsider.jp/article/2612-news-congress-wants-your-id-before-you-download-a-chinese-ai-model/">https://www.businessinsider.jp/article/2612-news-congress-wants-your-id-before-you-download-a-chinese-ai-model/</a></li>
+<li>[N20] <a href="https://www.opb.org/article/2026/12/16/google-says-it-will-let-schools-using-its-search-tool-opt-out-of-ai-following-a-dollar1b-settlement">https://www.opb.org/article/2026/12/16/google-says-it-will-let-schools-using-its-search-tool-opt-out-of-ai-following-a-dollar1b-settlement</a></li>
+<li>[V2] <a href="https://artificialanalysis.ai/video/leaderboard/text-to-video">https://artificialanalysis.ai/video/leaderboard/text-to-video</a></li>
+<li>[V3] <a href="https://onelittleweb.com/digital-market-intelligence/ai-tools/video-generators/">https://onelittleweb.com/digital-market-intelligence/ai-tools/video-generators/</a></li>
+<li>[Vb1] <a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/">https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/</a></li>
+<li>[Vb2] <a href="https://digg.com/ai/vdgpj76d">https://digg.com/ai/vdgpj76d</a></li>
+<li>[Vb3] <a href="https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension">https://pandaily.com/bytedance-volcano-engine-seedance-2-6-video-model-editing-extension</a></li>
+<li>[Vb4] <a href="https://digg.com/ai/a3dausoq">https://digg.com/ai/a3dausoq</a></li>
+<li>[Vb5] <a href="https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access">https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access</a></li>
+<li>[Vb6] <a href="https://pixverse.ai/en/blog/pixverse-unveils-v7">https://pixverse.ai/en/blog/pixverse-unveils-v7</a></li>
+<li>[S1] <a href="https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice">https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice</a></li>
+<li>[S2] <a href="https://elevenlabs.io/blog/kotoba">https://elevenlabs.io/blog/kotoba</a></li>
+<li>[I1] <a href="https://arena.ai/leaderboard/text-to-image">https://arena.ai/leaderboard/text-to-image</a></li>
+<li>[Mu1] <a href="https://artificialanalysis.ai/music/leaderboard/vocals">https://artificialanalysis.ai/music/leaderboard/vocals</a></li>
+<li>[Mu2] <a href="https://themusic.tech/news/new-zealand-music-charts-ai-rule-substantially-human-made">https://themusic.tech/news/new-zealand-music-charts-ai-rule-substantially-human-made</a></li>
+<li>[Mu3] <a href="https://themusic.tech/news/spotify-ai-fan-remix-tool-labels-signed-artists-opt-in">https://themusic.tech/news/spotify-ai-fan-remix-tool-labels-signed-artists-opt-in</a></li>
+<li>[E1] <a href="https://www.heygen.com/blog/heygen-surpasses-200m-arr">https://www.heygen.com/blog/heygen-surpasses-200m-arr</a></li>
+<li>[E3] <a href="https://help.synthesia.io/en/articles/9994493-what-is-synthesia">https://help.synthesia.io/en/articles/9994493-what-is-synthesia</a></li>
+<li>[E4] <a href="https://www.vidnoz.com/pricing.html">https://www.vidnoz.com/pricing.html</a></li>
+<li>[E5] <a href="https://akool.com/pricing">https://akool.com/pricing</a></li>
+<li>[E6] <a href="https://captions.ai/help/docs/captions/lipdub">https://captions.ai/help/docs/captions/lipdub</a></li>
+<li>[E7] <a href="https://heygen.noticeable.news/publications/december-2026-enterprise-api-releases">https://heygen.noticeable.news/publications/december-2026-enterprise-api-releases</a></li>
+<li>[E8] <a href="https://www.d-id.com/news/new-intuitive-script-driven-video/">https://www.d-id.com/news/new-intuitive-script-driven-video/</a></li>
+<li>[E9] <a href="https://newmeasure.ai/avatar-arena">https://newmeasure.ai/avatar-arena</a></li>
+<li>[E10] <a href="https://captions.ai/blog/mirage-avatar-x">https://captions.ai/blog/mirage-avatar-x</a></li>
+</ul>
+</article></div><nav class="pager" aria-label="前後の号"><a class="pager-link pager-older" href="/ai-survey-report/reports/2026/2026-12-12/"><span class="pager-dir">前の号</span><span class="pager-title">週次 AI 調査レポート 2026-12-12（土）</span></a></nav></main><script>
+    // 広い画面では目次を横に開いたままにし、スマホでは畳んでおく。
+    (() => {
+      const box = document.getElementById('toc-box');
+      if (!box) return;
+      const wide = window.matchMedia('(min-width: 68rem)');
+      const sync = () => {
+        box.open = wide.matches;
+      };
+      sync();
+      wide.addEventListener('change', sync);
+      box.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement && !wide.matches) box.open = false;
+      });
+    })();
+  </script><footer class="site-footer"><div class="site-footer-inner"><a href="/ai-survey-report/">一覧</a><a href="https://github.com/tkc310/ai-survey-report">リポジトリ</a><span>改善ログと実行記録はリポジトリ内だけにあります。</span></div></footer></body></html>
