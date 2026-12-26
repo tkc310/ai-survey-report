@@ -7,9 +7,9 @@
 HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次の実行では、同じ PR で `npm run build:pages` を走らせ、生成された `docs/` をコミットしてください。
 
 ## 前回からの主な変化
-1. **GPT-6.3 Astra に人の投票が入り、コーディングとデザインのフラッグシップに入った。** オーケストレーションのコスパは Gemini Helium（High）に、文章作成・判断のコスパ3位は DeepSeek V4.1 Flash（Max）に替えた。
-2. **映像の品質は Meta Muse Video 2 が大差の1位になり、話題性も1位。** 画像では Muse Image 2 が3位に入った。音声・音楽とアバター動画ツールは大きな変化なし。
-3. ニュース（12/12〜12/19）: Mistral 5、DeepSeek V4.1 Flash、OpenAI の Mac 操作機能 Skydive、AI による数学の証明の主張と批判。
+1. **Claude Opus 5.6 / Sonnet 5.6（12/21）が出て、おすすめ表のほとんどの行が入れ替わった。** 文章作成・判断の1位は GPT-6.3 Astra に替え、レビューは専用の公開ベンチを根拠に選び直した。
+2. **映像の品質は Kling 4.5 Preview が Muse Video 2 とほぼ並ぶ首位。** 音楽は Mureka V9.6 が首位、音声は Mistral Voxtral 3.1 が2位。アバター動画ツールの順位は変化なし。
+3. ニュース（12/19〜12/26）: Anthropic の LLM 事前学習研究の支援制限と反発、スキル配布サイトの悪意あるスキル約1万件、OpenAI の限定公開モデル GPT-Ada、TypeScript 7.1 正式版（前号の訂正）。
 
 ## 最新の月次サマリー
 - [2026-11](reports/2026/2026-11-summary.md)
@@ -19,9 +19,10 @@ HTML 版は https://tkc310.github.io/ai-survey-report/ です。週次・月次�
 - [2026-10](reports/2026/2026-10-summary.md)
 
 ## 最新号
-- [2026-12-19](reports/2026/2026-12-19.md)
+- [2026-12-26](reports/2026/2026-12-26.md)
 
 ## アーカイブ（新しい順）
+- [2026-12-26](reports/2026/2026-12-26.md)
 - [2026-12-19](reports/2026/2026-12-19.md)
 - [2026-12-12](reports/2026/2026-12-12.md)
 - [2026-12-10](reports/2026/2026-12-10.md)
